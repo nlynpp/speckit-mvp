@@ -1,0 +1,10 @@
+.git
+.env
+backend/.env
+backend/node_modules/
+backend/data/
+backend/logs/
+backend/temp/
+backend/exports/
+**/*.log
+**/.DS_Store

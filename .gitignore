@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data and logs
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Build and coverage output
+dist/
+build/
+coverage/
+
+# Editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

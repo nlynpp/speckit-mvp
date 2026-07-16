@@ -1,0 +1,33 @@
+name: speckit-mvp
+
+services:
+  web:
+    build:
+      context: .
+    image: speckit-mvp:latest
+    container_name: speckit-mvp
+    ports:
+      - "3001:3001"
+    env_file:
+      - path: ../.env
+        required: false
+      - path: backend/.env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      DB_PATH: /app/data/speckit.db
+      TEMP_DIR: /app/temp
+      EXPORT_DIR: /app/exports
+      LOG_FILE: /app/logs/app.log
+    volumes:
+      - speckit-data:/app/data
+      - speckit-temp:/app/temp
+      - speckit-exports:/app/exports
+      - ./backend/logs:/app/backend/logs
+    restart: unless-stopped
+
+volumes:
+  speckit-data:
+  speckit-temp:
+  speckit-exports:
